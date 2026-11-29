@@ -1,0 +1,234 @@
+---
+import Layout from '../layouts/Layout.astro';
+import club from '../data/club.json';
+
+const nav = [
+  ['briefing', 'Briefing'],
+  ['missions', 'Missions'],
+  ['field', 'Field Reports'],
+  ['join', 'Enlist'],
+];
+
+// West to east. `x` is the schematic position across the card, not a survey position.
+const beaches = [
+  { name: 'Utah', x: 10 },
+  { name: 'Omaha', x: 30 },
+  { name: 'Gold', x: 52 },
+  { name: 'Juno', x: 70 },
+  { name: 'Sword', x: 88 },
+];
+
+const missions = [
+  ['Read the map', 'Trace front lines, supply routes, and coastlines. Geography often explains why a battle happened where it did.'],
+  ['Know the machines', 'Compare tanks by armor, guns, and speed, then argue about which design choices mattered most.'],
+  ['Spot the flag', 'Flags carry history in their colors and symbols. Learn to name them and explain what they stand for.'],
+  ['Read the sources', 'Letters, speeches, and articles written at the time, at a reading level that stretches you.'],
+];
+---
+<Layout
+  title={club.name}
+  description={`A Saturday-morning history club for ages ${club.ages} at the ${club.venue}. World War II, maps, tanks, flags and geography.`}
+>
+  <header class="wrap masthead">
+    <p class="brand">{club.name}</p>
+    <nav aria-label="Sections">
+      {nav.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="pitch">
+        <p class="eyebrow">Ages {club.ages} &middot; {club.venue}</p>
+        <h1>Maps, tanks, flags, and the real stories behind them.</h1>
+        <p class="lede">A Saturday-morning history club for curious readers. We study World War II the way historians do: with maps, primary sources, and good arguments.</p>
+        <a class="button" href="#join">Join a Saturday</a>
+      </div>
+
+      <figure class="map">
+        <p class="map-head"><span>Normandy coast &middot; June 1944</span><span>Schematic</span></p>
+        <div class="chart">
+          <span class="region sea">English Channel</span>
+          <ol aria-label="D-Day beaches, west to east">
+            {beaches.map((b) => <li style={`--x:${b.x}%`}>{b.name}</li>)}
+          </ol>
+          <span class="region land">France</span>
+        </div>
+        <figcaption>The five D-Day beach code names, west to east. Our club has a jar of sand from this coast.</figcaption>
+      </figure>
+    </section>
+
+    <section id="briefing" class="briefing" aria-label="When, where and who">
+      <div>
+        <p class="eyebrow">When</p>
+        <p class="fact">{club.day}</p>
+        <p class="soft">{club.time}</p>
+      </div>
+      <div>
+        <p class="eyebrow">Where</p>
+        <p class="fact">{club.venue}</p>
+        <p class="soft">{club.room}</p>
+      </div>
+      <div>
+        <p class="eyebrow">Who</p>
+        <p class="fact">Ages {club.ages}</p>
+        <p class="soft">Strong readers and big questions welcome</p>
+      </div>
+    </section>
+
+    <section id="missions" class="missions">
+      <h2>Four missions</h2>
+      <ol>
+        {missions.map(([title, text], i) => (
+          <li>
+            <span class="number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{title}</h3>
+            <p class="soft">{text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="field" class="field" aria-label="Field reports">
+      <article class="report">
+        <p class="eyebrow">Field report</p>
+        <h2>Cantigny Park</h2>
+        <p>Our club has made field trips to Cantigny Park, where history comes with real vehicles you can walk up to. [ADD DATES AND A FAVORITE MOMENT FROM EACH TRIP]</p>
+      </article>
+      <article class="sand">
+        <p class="eyebrow">Artifact on the table</p>
+        <h2>Sand from Normandy</h2>
+        <p class="soft">One of our members brought a jar of sand back from the beaches of Normandy. Ask to hold it and we will tell you where it has been. [ADD PHOTO]</p>
+      </article>
+    </section>
+
+    <section id="join" class="join">
+      <h2>Report for duty on Saturday.</h2>
+      {club.email
+        ? <a class="button dark" href={`mailto:${club.email}`}>Email the club</a>
+        : <p class="pending">[CLUB EMAIL]</p>}
+    </section>
+  </main>
+</Layout>
+
+<style>
+  /* Phone layout is the default; wider screens only add columns. */
+  .masthead { padding-block: 16px; border-bottom: 1px solid var(--rule); }
+  .brand, nav, .eyebrow, .button, .fact, .number, .map-head, .chart, .pending {
+    font-family: var(--head);
+    text-transform: uppercase;
+  }
+  .brand { font-weight: 700; font-size: 1.375rem; letter-spacing: .1em; line-height: 1.2; }
+  nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; font-weight: 600; font-size: 1.0625rem; letter-spacing: .1em; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; text-decoration: none; }
+  nav a:hover { color: var(--accent); }
+
+  section { scroll-margin-top: 16px; }
+  .eyebrow { font-weight: 600; font-size: 1rem; letter-spacing: .18em; color: var(--accent); }
+  .soft, .lede { color: var(--paper-soft); }
+
+  .hero { display: grid; gap: 40px; padding-block: 36px 48px; }
+  .pitch { display: grid; gap: 20px; justify-items: start; align-content: end; }
+  h1 { font-size: clamp(2.875rem, 13vw, 6.5rem); line-height: .94; }
+  .lede { max-width: 34em; }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 28px;
+    background: var(--accent);
+    color: var(--field);
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: .12em;
+    text-decoration: none;
+  }
+  .button:hover { background: var(--paper); }
+  .button.dark { background: var(--field); color: var(--paper); }
+  .button.dark:hover { background: var(--ink); }
+
+  .map { margin: 0; padding: 16px; background: var(--paper); color: var(--ink); display: grid; gap: 12px; grid-template-rows: auto 1fr auto; }
+  .map-head { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; font-size: .875rem; letter-spacing: .12em; line-height: 1.3; }
+  .chart {
+    position: relative;
+    min-height: 260px;
+    font-weight: 700;
+    /* Sea above, land below: the beaches face north and run west to east. */
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(to bottom, color-mix(in srgb, var(--sea) 45%, transparent) 50%, transparent 50%);
+  }
+  .chart::after { content: ''; position: absolute; inset: 50% 0 auto; height: 2px; background: var(--ink); }
+  .region { position: absolute; left: 8px; letter-spacing: .28em; font-weight: 600; font-size: .9375rem; }
+  .region.sea { top: 16%; }
+  .region.land { bottom: 10%; }
+  .chart ol { list-style: none; margin: 0; padding: 0; }
+  .chart li {
+    position: absolute;
+    left: var(--x);
+    top: 50%;
+    z-index: 1;
+    translate: -50% -7px;
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    font-size: 1rem;
+    letter-spacing: .04em;
+  }
+  .chart li::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--ink); }
+  /* Neighbouring names collide on a phone, so every other one drops a line. */
+  .chart li:nth-child(even) { gap: 26px; }
+  figcaption { font-style: italic; font-size: 1rem; }
+
+  .briefing { display: grid; border-block: 1px solid var(--rule); }
+  .briefing > div { padding-block: 24px; }
+  .briefing > div + div { border-top: 1px solid var(--rule); }
+  .fact { font-weight: 700; font-size: 2rem; line-height: 1.1; }
+
+  .missions { padding-block: 56px 8px; }
+  .missions h2 { font-size: 2.75rem; margin-bottom: 28px; }
+  .missions ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px; }
+  .missions li { border-top: 4px solid var(--accent); padding-top: 16px; }
+  .number { display: block; font-weight: 700; font-size: 3.5rem; line-height: 1; color: var(--accent); }
+  .missions h3 { font-size: 1.875rem; margin-block: 8px; }
+
+  .field { display: grid; gap: 24px; padding-block: 56px; }
+  .field article { padding: 24px; display: grid; gap: 10px; align-content: start; }
+  .field h2 { font-size: 2.5rem; }
+  .report { background: var(--paper); color: var(--ink); }
+  .report .eyebrow { color: var(--stamp); }
+  .sand { border: 2px dashed var(--accent); }
+
+  .join { display: grid; gap: 20px; justify-items: start; padding: 32px 24px; margin-bottom: 40px; background: var(--accent); color: var(--field); }
+  .join h2 { font-size: 2.5rem; }
+  .pending { font-weight: 700; font-size: 1.25rem; letter-spacing: .12em; border: 2px dashed var(--field); padding: 10px 20px; }
+
+  @media (min-width: 700px) {
+    .masthead { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    nav { display: flex; flex-wrap: wrap; }
+    .chart { min-height: 320px; }
+    .chart li { font-size: 1.25rem; }
+    .chart li:nth-child(even) { gap: 4px; }
+    .missions ol { grid-template-columns: 1fr 1fr; }
+    .missions h2 { font-size: 3.5rem; }
+  }
+
+  @media (min-width: 1000px) {
+    .hero { grid-template-columns: 1fr 1fr; gap: 48px; padding-block: 72px 64px; }
+    .map { rotate: 1.2deg; padding: 20px; }
+    .chart { min-height: 380px; }
+    .briefing { grid-template-columns: repeat(3, 1fr); }
+    .briefing > div { padding: 32px; }
+    .briefing > div:first-child { padding-left: 0; }
+    .briefing > div + div { border-top: 0; }
+    .missions { padding-top: 72px; }
+    .missions ol { grid-template-columns: repeat(4, 1fr); }
+    .field { grid-template-columns: 1fr 1fr; gap: 48px; padding-block: 72px; align-items: center; }
+    .field article { padding: 32px; }
+    .join { grid-template-columns: 1fr auto; align-items: center; justify-items: start; padding: 48px; }
+    .join h2 { font-size: 3rem; }
+  }
+</style>
