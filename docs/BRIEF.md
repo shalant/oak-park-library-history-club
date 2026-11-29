@@ -32,5 +32,6 @@ Recorded 2026-11-21. Doug's inputs, kept as he gave them, so later sessions don'
   - Flag Wall Quiz: https://claude.ai/artifact/ASY4ou48AcvECDWcUMsEPA
   - Flag Wall Workshop: https://claude.ai/artifact/DyXiaMfj24EA1CnCCeRqNJ
 - 2026-11-29: Doug chose the original War Room Map. First build is in this repo (Astro, static, mobile-first) on branch `war-room-site`.
-- Next: fill the placeholders and decide hosting and domain. Nothing is deployed.
+- 2026-11-29: PR #1 merged. Doug chose GitHub Pages for hosting; the deploy setup is on branch `gh-pages-deploy`.
+- Next: decide repo visibility, switch Pages on, fill the placeholders. Nothing is deployed.
 - Kids' safety: this is a children's club. Keep member names, photos, and the library room private until a parent approves.

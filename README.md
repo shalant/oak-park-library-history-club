@@ -25,4 +25,4 @@ There is no test suite yet. Check a change with `npm run build` and a look at ph
 - Add Cantigny trip dates, a favorite moment and the sand jar photo in `src/pages/index.astro`.
 - Get a parent's OK before showing member names, photos or the library room.
 - The site asks search engines not to index it (`noindex` in `src/layouts/Layout.astro`). Remove that only once publishing is approved.
-- Hosting and domain are undecided.
+- Hosting is GitHub Pages, not yet switched on. `.github/workflows/deploy.yml` deploys every push to `initial-setup`. The repo is private, so Pages needs either a public repo or a paid GitHub plan. The published site is public either way.
