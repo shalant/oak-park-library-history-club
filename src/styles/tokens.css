@@ -1,0 +1,15 @@
+/* Locked War Room Map palette and type roles. Colors are defined here only. */
+:root {
+  --field: #1f2819;
+  --rule: #4a5740;
+  --paper: #e9e0c4;
+  --paper-soft: #d4cba9;
+  --ink: #26301f;
+  --accent: #f0a04b;
+  --stamp: #8a3a1d;
+  --sea: #9cb0a2;
+  --grid: #26301f22;
+  --head: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --body: 'Source Serif 4', Georgia, serif;
+  color-scheme: dark;
+}

@@ -31,5 +31,6 @@ Recorded 2026-11-21. Doug's inputs, kept as he gave them, so later sessions don'
   - The Saturday Dispatch: https://claude.ai/artifact/TYNoy851vARnPAzLRca7ng
   - Flag Wall Quiz: https://claude.ai/artifact/ASY4ou48AcvECDWcUMsEPA
   - Flag Wall Workshop: https://claude.ai/artifact/DyXiaMfj24EA1CnCCeRqNJ
-- Next: Doug picks a direction (or mixes), then the real site gets built in this repo. Hosting, stack, and domain are undecided.
+- 2026-11-29: Doug chose the original War Room Map. First build is in this repo (Astro, static, mobile-first) on branch `war-room-site`.
+- Next: fill the placeholders and decide hosting and domain. Nothing is deployed.
 - Kids' safety: this is a children's club. Keep member names, photos, and the library room private until a parent approves.
